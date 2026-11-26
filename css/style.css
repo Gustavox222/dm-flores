@@ -501,3 +501,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .foot__col:nth-child(3) { grid-column: 7 / 10; }
   .foot__col:nth-child(4) { grid-column: 10 / 13; }
 }
+
+/* ciência no celular: o texto dos capítulos fica embaixo da foto, sem cobri-la */
+@media (max-width: 639px) {
+  main #ciencia.is-live > .mo-ph { gap: var(--s-4); padding-top: calc(var(--nav) + 16px); padding-bottom: calc(16px + var(--bar, 0px)); }
+  main #ciencia.is-live .mo-ph__head { gap: 0; }
+  main #ciencia.is-live .mo-ph__head h2 { font-size: clamp(26px, 7.4vw, 32px); }
+  main #ciencia.is-live .mo-ph__head p { display: none; }
+  main #ciencia.is-live .mo-ph__stage { background: transparent; border-radius: 0; overflow: visible; }
+  main #ciencia.is-live .mo-ph__stage > .mo-ph__pic { bottom: calc(var(--ph, 220px) + 12px); border-radius: var(--r-lg); overflow: hidden;
+    clip-path: inset(var(--mo-c, 0%) 0 0 0 round var(--r-lg)); }
+  main #ciencia.is-live .mo-ph__panel { left: 0; right: 0; bottom: 0; width: auto; padding: 16px 18px; gap: 8px; border: 1px solid var(--line); box-shadow: none; background: var(--blush); }
+  main #ciencia.is-live .mo-ph__ch h3 { font-size: 20px; }
+  main #ciencia.is-live .mo-ph__ch p { font-size: 15px; line-height: 1.45; }
+}

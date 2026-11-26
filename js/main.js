@@ -351,5 +351,19 @@
     G.from(cs.words, { yPercent: 110, duration: 1, ease: 'power4.out', stagger: 0.04, onComplete: function () { cs.revert(); }, scrollTrigger: { trigger: closeT, start: 'top 82%', once: true } });
   }
 
+  /* ------------------------------------------------------------ ciência no celular: a foto termina onde o texto começa */
+  // o painel do capítulo é criado pelo momento photo-chapters; mede a altura dele e passa para o CSS (--ph)
+  var sci = document.getElementById('ciencia');
+  if (sci && 'ResizeObserver' in window) {
+    var tries = 0;
+    var hook = setInterval(function () {
+      var panel = sci.querySelector('.mo-ph__panel'), stage = sci.querySelector('.mo-ph__stage');
+      if (panel && stage) {
+        clearInterval(hook);
+        new ResizeObserver(function () { stage.style.setProperty('--ph', Math.ceil(panel.getBoundingClientRect().height) + 'px'); }).observe(panel);
+      } else if (++tries > 60) clearInterval(hook);
+    }, 100);
+  }
+
   window.addEventListener('load', function () { if (ST) ST.refresh(); });
 })();
